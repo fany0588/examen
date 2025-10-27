@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Ventas | Mi Paletería{% endblock %}
+
+{% block contenido %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Listado de Ventas</h2>
+    <a href="{% url 'app_venta:crear_venta' %}" class="btn btn-success">
+        <i class="bi bi-plus-circle me-2"></i> Nueva Venta
+    </a>
+</div>
+
+{% if query %}
+    <p class="lead">Resultados para: "<strong>{{ query }}</strong>"</p>
+    {% if not ventas %}
+        <div class="alert alert-warning" role="alert">
+            No se encontraron ventas que coincidan con "{{ query }}".
+        </div>
+    {% endif %}
+{% endif %}
+
+
+<div class="row row-cols-1 g-4">
+    {% for venta in ventas %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Venta #{{ venta.id_venta }}</h5>
+                <p class="card-text text-muted mb-1">Fecha: {{ venta.fecha_venta|date:"d M Y H:i" }}</p>
+                <p class="card-text mb-1">Total: <span class="fw-bold text-primary">${{ venta.total_venta|floatformat:2 }}</span></p>
+                <p class="card-text mb-1">Método de pago: {{ venta.metodo_pago }}</p>
+                <p class="card-text mb-1">Cantidad de productos: {{ venta.cantidad }}</p>
+
+                {# Bloque para mostrar la información del cliente, asumiendo que id_cliente es una FK #}
+                {% if venta.id_cliente %}
+                    <p class="card-text mb-0">Cliente: <a href="{% url 'app_venta:detalle_cliente' venta.id_cliente.id_cliente %}" class="text-info">{{ venta.id_cliente.nombre }} {{ venta.id_cliente.apellido }}</a></p>
+                {% else %}
+                    <p class="card-text mb-0">Cliente: Desconocido</p>
+                {% endif %}
+
+                {% if venta.id_empleados %}
+                    <p class="card-text mb-0">Empleado ID: {{ venta.id_empleados }}</p>
+                {% endif %}
+            </div>
+            {% if venta.foto %}
+                <img src="{{ venta.foto.url }}" class="card-img-bottom img-fluid" alt="Foto de la venta #{{ venta.id_venta }}" style="height: 150px; object-fit: cover;">
+            {% endif %}
+            <div class="card-footer bg-transparent border-0 d-flex justify-content-end">
+                <a href="{% url 'app_venta:detalle_venta' venta.id_venta %}" class="btn btn-sm btn-outline-info me-2">Ver Detalle</a>
+                <a href="{% url 'app_venta:editar_venta' venta.id_venta %}" class="btn btn-sm btn-outline-primary me-2">Editar</a>
+                <a href="{% url 'app_venta:borrar_venta' venta.id_venta %}" class="btn btn-sm btn-outline-danger">Borrar</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info text-center" role="alert">
+            No hay ventas registradas. <a href="{% url 'app_venta:crear_venta' %}" class="alert-link">¡Crea una ahora!</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Eliminar Venta | Mi Paletería{% endblock %} {# Cambiado el título #}
+
+{% block contenido %}
+<div class="card shadow-sm mx-auto" style="max-width: 500px;">
+    <div class="card-header bg-danger text-white">
+        <h2 class="card-title mb-0"><i class="bi bi-exclamation-triangle-fill me-2"></i> Confirmar Eliminación</h2>
+    </div>
+    <div class="card-body">
+        <p class="lead">¿Estás seguro de que deseas eliminar la venta: </p>
+        <h3 class="text-danger fw-bold text-center mb-4">"Venta #{{ venta.id_venta }}"?</h3> {# Cambiado a mostrar el ID de la venta #}
+        
+        <p class="alert alert-warning text-center">
+            Esta acción es irreversible y eliminará todos los datos asociados a la venta.
+        </p>
+
+        <form method="post" class="d-flex justify-content-center gap-3 mt-4">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg">
+                <i class="bi bi-trash-fill me-2"></i> Sí, Eliminar
+            </button>
+            <a href="{% url 'app_venta:detalle_venta' venta.id_venta %}" class="btn btn-secondary btn-lg"> {# Cambiado a 'app_venta:detalle_venta' #}
+                <i class="bi bi-x-circle-fill me-2"></i> Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}

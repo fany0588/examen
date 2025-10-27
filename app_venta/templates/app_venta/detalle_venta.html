@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titulo %}Venta #{{ venta.id_venta }} | Mi Paletería{% endblock %}
+
+{% block contenido %}
+<div class="card shadow-lg my-4">
+    <div class="row g-0">
+        <div class="col-md-5">
+            {% if venta.foto %}
+                <img src="{{ venta.foto.url }}" class="img-fluid rounded-start detail-img" alt="Foto de la Venta #{{ venta.id_venta }}">
+            {% else %}
+                <img src="{% static 'img/venta_placeholder.png' %}" class="img-fluid rounded-start detail-img" alt="Imagen no disponible">
+            {% endif %}
+        </div>
+        <div class="col-md-7">
+            <div class="card-body p-4">
+                <h1 class="card-title display-5 mb-3">Detalle de Venta #{{ venta.id_venta }}</h1>
+                <p class="card-text lead">Información completa sobre la venta.</p>
+
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Fecha de Venta:</strong>
+                        <span class="fs-5 text-muted">{{ venta.fecha_venta|date:"d M Y H:i" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Total de Venta:</strong>
+                        <span class="fs-4 fw-bold text-primary">${{ venta.total_venta|floatformat:2 }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Método de Pago:</strong>
+                        <span class="text-muted">{{ venta.metodo_pago }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>Cantidad:</strong>
+                        <span class="text-muted">{{ venta.cantidad }} unidades</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>ID de Producto:</strong>
+                        <span class="text-muted">{{ venta.id_producto|default:"No especificado" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>ID de Empleado:</strong>
+                        <span class="text-muted">{{ venta.id_empleados|default:"No especificado" }}</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <strong>ID de Cliente:</strong> {# Cambiado de "Cliente:" a "ID de Cliente:" para reflejar que es solo el ID #}
+                        <span class="text-muted">{{ venta.id_cliente|default:"No asignado" }}</span> {# Mostrar el ID directamente si es un IntegerField, o el objeto si es FK #}
+                    </li>
+                </ul>
+
+                <div class="d-flex justify-content-start gap-2 mb-3">
+                    <a href="{% url 'app_venta:editar_venta' venta.id_venta %}" class="btn btn-outline-primary btn-lg">
+                        <i class="bi bi-pencil-square me-2"></i> Editar Venta
+                    </a>
+                    <a href="{% url 'app_venta:borrar_venta' venta.id_venta %}" class="btn btn-outline-danger btn-lg">
+                        <i class="bi bi-trash me-2"></i> Borrar Venta
+                    </a>
+                    <a href="{% url 'app_venta:listar_ventas' %}" class="btn btn-outline-secondary btn-lg">
+                        <i class="bi bi-arrow-left-circle me-2"></i> Volver a la Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
